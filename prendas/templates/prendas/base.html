@@ -134,9 +134,20 @@
         <h1>🛍️ Boutique de Ropa</h1>
 
         <nav>
-            <a href="{% url 'lista_prendas' %}">Catálogo</a>
-            <a href="{% url 'crear_prenda' %}">Agregar prenda</a>
-        </nav>
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'lista_prendas' %}">Catálogo</a>
+        <a href="{% url 'crear_prenda' %}">Agregar prenda</a>
+
+        <span>Hola, {{ user.username }}</span>
+
+        <form method="POST" action="{% url 'logout_web' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="boton">Cerrar sesión</button>
+        </form>
+
+    {% endif %}
+</nav>
     </header>
 
     <main>
