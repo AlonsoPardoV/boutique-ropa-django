@@ -58,3 +58,13 @@ class LogoutView(APIView):
             {'mensaje': 'Sesión cerrada correctamente.'},
             status=status.HTTP_200_OK
         )
+
+class PerfilView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        return Response({
+            'mensaje': 'Acceso autorizado.',
+            'usuario': request.user.username,
+            'email': request.user.email
+        }, status=status.HTTP_200_OK)
