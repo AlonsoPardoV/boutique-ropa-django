@@ -4,7 +4,9 @@ from django.contrib.auth import logout as auth_logout
 from django.shortcuts import render, redirect
 from django.views.decorators.http import require_POST
 from rest_framework.authtoken.models import Token
-
+from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 
 def login_web(request):
 
@@ -55,3 +57,47 @@ def logout_web(request):
         auth_logout(request)
 
     return redirect('login_web')
+
+def registro_web(request):
+
+    if request.user.is_authenticated:
+        return redirect('inicio')
+
+    error = None
+
+    if request.method == 'POST':
+
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password')
+        confirm_password = request.POST.get('confirm_password')
+
+        if not username or not email or not password or not confirm_password:
+            error = 'Todos los campos son obligatorios.'
+
+        elif User.objects.filter(username=username).exists():
+            error = 'Este nombre de usuario ya está registrado.'
+
+        elif password != confirm_password:
+            error = 'Las contraseñas no coinciden.'
+
+        else:
+            try:
+                validate_password(password)
+
+                User.objects.create_user(
+                    username=username,
+                    email=email,
+                    password=password
+                )
+
+                return render(request, 'prendas/registro.html', {
+                    'exito': 'Tu cuenta fue creada correctamente.'
+                })
+
+            except ValidationError as errores:
+                error = ' '.join(errores.messages)
+
+    return render(request, 'prendas/registro.html', {
+        'error': error
+    })

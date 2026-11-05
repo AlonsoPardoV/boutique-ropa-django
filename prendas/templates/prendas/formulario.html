@@ -1,3 +1,4 @@
+
 {% extends 'prendas/base.html' %}
 
 {% block title %}{{ titulo }} - Boutique de Ropa{% endblock %}
@@ -14,7 +15,26 @@
     <form method="post">
         {% csrf_token %}
 
-        {{ form.as_p }}
+        {% if form.non_field_errors %}
+            <div class="error-formulario">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <p>
+                {{ field.label_tag }}
+                {{ field }}
+
+                {% if field.errors %}
+                    <span class="error-campo">
+                        {% for error in field.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </span>
+                {% endif %}
+            </p>
+        {% endfor %}
 
         <button type="submit" class="boton">
             Guardar prenda
