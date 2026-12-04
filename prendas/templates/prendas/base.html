@@ -4,126 +4,331 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Boutique de Ropa{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f5f1f2;
-            color: #333;
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #faf8f6;
+            color: #2d2d2d;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         header {
-            background-color: #222;
-            color: white;
-            padding: 20px;
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 18px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         header h1 {
-            margin: 0;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
         }
 
         nav {
-            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
         }
 
         nav a {
-            color: white;
+            color: #e8e0d8;
             text-decoration: none;
-            margin-right: 20px;
-            font-weight: bold;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
         }
 
         nav a:hover {
-            text-decoration: underline;
+            color: #c9a87c;
+        }
+
+        nav span {
+            color: #c9a87c;
+            font-size: 0.9rem;
         }
 
         main {
             max-width: 1100px;
-            margin: 30px auto;
-            padding: 0 20px;
+            width: 100%;
+            margin: 32px auto;
+            padding: 0 24px;
+            flex: 1;
         }
 
-        .titulo {
-            margin-bottom: 25px;
+        .titulo h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+
+        .titulo p {
+            color: #777;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
         }
 
         .boton {
             display: inline-block;
-            padding: 10px 15px;
-            background-color: #222;
-            color: white;
+            padding: 10px 20px;
+            background-color: #1a1a1a;
+            color: #fff;
             text-decoration: none;
-            border-radius: 5px;
+            border-radius: 6px;
             border: none;
             cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: background-color 0.2s;
         }
 
         .boton:hover {
-            background-color: #444;
+            background-color: #333;
         }
 
         .boton-eliminar {
-            background-color: #b52b2b;
+            background-color: #c0392b;
+        }
+
+        .boton-eliminar:hover {
+            background-color: #a93226;
         }
 
         .boton-editar {
+            background-color: #6c6c6c;
+        }
+
+        .boton-editar:hover {
             background-color: #555;
         }
 
         .tabla {
             width: 100%;
             border-collapse: collapse;
-            background-color: white;
+            background-color: #fff;
             margin-top: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.06);
         }
 
         .tabla th,
         .tabla td {
-            padding: 12px;
-            border: 1px solid #ddd;
+            padding: 13px 16px;
             text-align: left;
+            font-size: 0.9rem;
         }
 
         .tabla th {
-            background-color: #222;
-            color: white;
+            background-color: #1a1a1a;
+            color: #fff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.5px;
+        }
+
+        .tabla tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        .tabla tr:last-child {
+            border-bottom: none;
+        }
+
+        .tabla tr:hover {
+            background-color: #fdf9f5;
+        }
+
+        .tabla td .boton {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            margin-right: 4px;
         }
 
         .formulario {
-            background-color: white;
-            padding: 25px;
-            border-radius: 8px;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
             max-width: 650px;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.06);
         }
 
         .formulario p {
-            margin-bottom: 15px;
+            margin-bottom: 18px;
+        }
+
+        .formulario label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+            color: #444;
         }
 
         .formulario input,
         .formulario select,
         .formulario textarea {
             width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
+            padding: 10px 12px;
+            margin-top: 4px;
+            border: 1px solid #d1d1d1;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-family: 'Inter', Arial, sans-serif;
+            transition: border-color 0.2s;
+        }
+
+        .formulario input:focus,
+        .formulario select:focus,
+        .formulario textarea:focus {
+            outline: none;
+            border-color: #c9a87c;
         }
 
         .errorlist {
-            color: #b52b2b;
+            list-style: none;
+            padding: 0;
+            margin: 4px 0 0;
+        }
+
+        .errorlist li,
+        .error-campo {
+            color: #c0392b;
+            font-size: 0.84rem;
+        }
+
+        .alerta-error {
+            background-color: #fdecea;
+            color: #c0392b;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            border-left: 4px solid #c0392b;
+        }
+
+        .alerta-exito {
+            background-color: #e8f8ef;
+            color: #1e8449;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            border-left: 4px solid #1e8449;
         }
 
         footer {
             text-align: center;
-            padding: 20px;
-            margin-top: 40px;
-            color: #666;
+            padding: 24px;
+            margin-top: auto;
+            color: #999;
+            font-size: 0.84rem;
+            border-top: 1px solid #eee;
+        }
+
+        .card-auth {
+            max-width: 440px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+        }
+
+        .card-auth h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+
+        .card-auth p.subtitulo {
+            color: #888;
+            font-size: 0.92rem;
+            margin-bottom: 24px;
+        }
+
+        .card-auth .formulario {
+            box-shadow: none;
+            padding: 0;
+        }
+
+        .card-auth .formulario label {
+            margin-top: 14px;
+        }
+
+        .card-auth .formulario label:first-child {
+            margin-top: 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 100%);
+            color: #fff;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.4rem;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 28px;
+        }
+
+        .hero .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: #c9a87c;
+            color: #1a1a1a;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background-color 0.2s;
+        }
+
+        .hero .btn:hover {
+            background-color: #b8956a;
+        }
+
+        .btn-logout {
+            background: none;
+            border: 1px solid #666;
+            color: #e8e0d8;
+            padding: 7px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: 'Inter', Arial, sans-serif;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-logout:hover {
+            border-color: #c9a87c;
+            color: #c9a87c;
         }
     </style>
 </head>
@@ -131,19 +336,19 @@
 <body>
 
     <header>
-        <h1>🛍️ Boutique de Ropa</h1>
+        <h1>Boutique de Ropa</h1>
 
         <nav>
     {% if user.is_authenticated %}
 
-        <a href="{% url 'lista_prendas' %}">Catálogo</a>
+        <a href="{% url 'lista_prendas' %}">Catalogo</a>
         <a href="{% url 'crear_prenda' %}">Agregar prenda</a>
 
         <span>Hola, {{ user.username }}</span>
 
         <form method="POST" action="{% url 'logout_web' %}" style="display:inline;">
             {% csrf_token %}
-            <button type="submit" class="boton">Cerrar sesión</button>
+            <button type="submit" class="btn-logout">Cerrar sesion</button>
         </form>
 
     {% endif %}
@@ -156,7 +361,7 @@
     </main>
 
     <footer>
-        <p>Boutique de Ropa - Sistema de gestión de prendas</p>
+        <p>Boutique de Ropa &mdash; Sistema de gestion de prendas</p>
     </footer>
 
 </body>

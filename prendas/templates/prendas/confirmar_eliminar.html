@@ -6,15 +6,15 @@
 
 <div class="titulo">
     <h2>Eliminar prenda</h2>
-    <p>¿Estás seguro de que deseas eliminar esta prenda?</p>
+    <p>Estas seguro de que deseas eliminar esta prenda?</p>
 </div>
 
 <div class="formulario">
 
-    <h3>{{ prenda.nombre }}</h3>
+    <h3 style="margin-bottom: 16px;">{{ prenda.nombre }}</h3>
 
     <p>
-        <strong>Categoría:</strong> {{ prenda.categoria }}
+        <strong>Categoria:</strong> {{ prenda.categoria }}
     </p>
 
     <p>
@@ -25,11 +25,11 @@
         <strong>Precio:</strong> ${{ prenda.precio }}
     </p>
 
-    <form method="post">
+    <form method="post" style="margin-top: 20px; display: flex; gap: 10px;">
         {% csrf_token %}
 
         <button type="submit" class="boton boton-eliminar">
-            Sí, eliminar
+            Si, eliminar
         </button>
 
         <a href="{% url 'lista_prendas' %}" class="boton boton-editar">
