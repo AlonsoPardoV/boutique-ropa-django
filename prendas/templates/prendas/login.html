@@ -1,20 +1,19 @@
-
 {% extends 'prendas/base.html' %}
 
-{% block title %}Iniciar sesión - Boutique de Ropa{% endblock %}
+{% block title %}Iniciar sesion - Boutique de Ropa{% endblock %}
 
 {% block content %}
 
-<div style="max-width: 420px; margin: 50px auto; background: white; padding: 35px; border-radius: 10px; box-shadow: 0 3px 12px rgba(0,0,0,0.10);">
+<div class="card-auth">
 
     <h2>Bienvenido</h2>
-    <p>Inicia sesión para acceder a Boutique de Ropa.</p>
+    <p class="subtitulo">Inicia sesion para acceder a Boutique de Ropa.</p>
 
     {% if error %}
-        <p style="color: red;">{{ error }}</p>
+        <div class="alerta-error">{{ error }}</div>
     {% endif %}
 
-    <form method="POST" class="formulario" style="padding: 0;">
+    <form method="POST" class="formulario">
 
         {% csrf_token %}
 
@@ -27,24 +26,24 @@
             required
         >
 
-        <label for="password">Contraseña:</label>
+        <label for="password">Contrasena:</label>
         <input
             type="password"
             id="password"
             name="password"
-            placeholder="Ingresa tu contraseña"
+            placeholder="Ingresa tu contrasena"
             required
         >
 
-        <button type="submit" class="boton" style="margin-top: 15px;">
-            Iniciar sesión
+        <button type="submit" class="boton" style="margin-top: 20px; width: 100%;">
+            Iniciar sesion
         </button>
 
     </form>
 
-    <p style="margin-top: 20px;">
-        ¿No tienes una cuenta?
-        <a href="{% url 'registro_web' %}">Regístrate aquí</a>
+    <p style="margin-top: 20px; text-align: center; font-size: 0.9rem; color: #777;">
+        No tienes una cuenta?
+        <a href="{% url 'registro_web' %}" style="color: #c9a87c; font-weight: 500;">Registrate aqui</a>
     </p>
 
 </div>
